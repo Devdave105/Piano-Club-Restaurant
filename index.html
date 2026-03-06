@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Piano Club Restaurant — Port Harcourt's Premier Social House</title>
+  <meta name="description" content="Piano Club Restaurant — Port Harcourt's premier social house. Elite Nigerian, Italian, Mediterranean and Mexican cuisine, live entertainment, sports viewing, and private events at 139 Aba Road."/>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+
+  <!-- External Libs CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/SplitText.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========= LOADING SCREEN ========= -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">
+        <span>PIANO</span>
+        <div class="loader-line"></div>
+        <span>CLUB</span>
+      </div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- ========= TICKER ========= -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span>KARAOKE NIGHTS — EVERY WEDNESDAY &amp; THURSDAY FROM 7 PM</span>
+      <span class="ticker-dot">&#9670;</span>
+      <span>LIVE BAND SUNDAYS — SOULFUL EVENING ENTERTAINMENT</span>
+      <span class="ticker-dot">&#9670;</span>
+      <span>REGGAE NIGHT — EVERY LAST FRIDAY OF THE MONTH</span>
+      <span class="ticker-dot">&#9670;</span>
+      <span>PREMIER LEAGUE &amp; CHAMPIONS LEAGUE ON BIG SCREENS</span>
+      <span class="ticker-dot">&#9670;</span>
+      <span>DINE-IN — TAKEOUT — DOORSTEP DELIVERY</span>
+      <span class="ticker-dot">&#9670;</span>
+      <span>PRIVATE BOOKINGS: BIRTHDAYS — ANNIVERSARIES — CORPORATE EVENTS</span>
+      <span class="ticker-dot">&#9670;</span>
+      <span>CALL US: +234 916 000 6419 OR +234 809 883 8888</span>
+      <span class="ticker-dot">&#9670;</span>
+      <span>KARAOKE NIGHTS — EVERY WEDNESDAY &amp; THURSDAY FROM 7 PM</span>
+      <span class="ticker-dot">&#9670;</span>
+      <span>LIVE BAND SUNDAYS — SOULFUL EVENING ENTERTAINMENT</span>
+      <span class="ticker-dot">&#9670;</span>
+      <span>REGGAE NIGHT — EVERY LAST FRIDAY OF THE MONTH</span>
+      <span class="ticker-dot">&#9670;</span>
+      <span>PREMIER LEAGUE &amp; CHAMPIONS LEAGUE ON BIG SCREENS</span>
+      <span class="ticker-dot">&#9670;</span>
+      <span>DINE-IN — TAKEOUT — DOORSTEP DELIVERY</span>
+      <span class="ticker-dot">&#9670;</span>
+    </div>
+  </div>
+
+  <!-- ========= NAVIGATION ========= -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <span class="logo-main">PIANO CLUB</span>
+        <span class="logo-sub">SOCIAL HOUSE</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#highlights">Highlights</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#booking" class="nav-cta">Reserve a Table</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose" aria-label="Close menu">&#10005;</button>
+    <ul>
+      <li><a href="#about" class="mobile-link">About</a></li>
+      <li><a href="#menu" class="mobile-link">Menu</a></li>
+      <li><a href="#highlights" class="mobile-link">Highlights</a></li>
+      <li><a href="#events" class="mobile-link">Events</a></li>
+      <li><a href="#reviews" class="mobile-link">Reviews</a></li>
+      <li><a href="#booking" class="mobile-link">Reserve a Table</a></li>
+    </ul>
+    <div class="mobile-contact">
+      <p>+234 916 000 6419</p>
+      <p>139 Aba Road, Port Harcourt</p>
+    </div>
+  </div>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <!-- ========= HERO ========= -->
+  <section id="hero">
+    <canvas id="heroCanvas"></canvas>
+
+    <!-- Slider Backgrounds -->
+    <div class="hero-slides">
+      <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&q=80')"></div>
+      <div class="hero-slide" style="background-image: url('images/bk3.png')"></div>
+      <div class="hero-slide" style="background-image: url('images/bk2.png')"></div>
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow" id="heroEyebrow">PORT HARCOURT'S PREMIER</p>
+      <h1 class="hero-title" id="heroTitle">
+        <span class="ht-line">Piano Club</span>
+        <span class="ht-line ht-italic">Social House</span>
+      </h1>
+      <p class="hero-desc" id="heroDesc">Dining. Live Music. Sports. Events — All Under One Grand Roof.</p>
+      <div class="hero-btns" id="heroBtns">
+        <a href="#booking" class="btn-primary">Reserve a Table</a>
+        <a href="#menu" class="btn-ghost">Explore Menu</a>
+      </div>
+    </div>
+
+    <!-- Slide Dots -->
+    <div class="slide-dots">
+      <button class="dot active" data-slide="0"></button>
+      <button class="dot" data-slide="1"></button>
+      <button class="dot" data-slide="2"></button>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ========= STATS ========= -->
+  <section class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-num" data-count="5">0</span><span class="stat-symbol">+</span>
+      <p>Cuisine Styles</p>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-count="4">0</span><span class="stat-symbol">x</span>
+      <p>Weekly Live Events</p>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-count="500">0</span><span class="stat-symbol">+</span>
+      <p>Guests Capacity</p>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-count="10">0</span><span class="stat-symbol">+</span>
+      <p>Years of Excellence</p>
+    </div>
+  </section>
+
+  <!-- ========= ABOUT ========= -->
+  <section id="about" class="section about-section">
+    <div class="container about-grid">
+      <div class="about-img-wrap">
+        <div class="about-img-frame">
+          <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=900&q=80" alt="Piano Club Interior" class="about-img reveal-img"/>
+        </div>
+        <div class="about-accent-box">
+          <p>Est.</p>
+          <span>2014</span>
+        </div>
+      </div>
+      <div class="about-text">
+        <p class="section-label">Our Story</p>
+        <h2 class="section-title split-text">Where Every Moment Becomes a Memory</h2>
+        <p class="about-body">Piano Club Restaurant is Port Harcourt's most distinguished social house — a grand, airy space where exceptional cuisine meets world-class entertainment. Situated at 139 Aba Road, we serve elite Nigerian, Italian, Mediterranean, and Mexican dishes while hosting live bands, karaoke nights, reggae events, and Premier League screenings.</p>
+        <p class="about-body">Whether you are celebrating an anniversary, hosting a corporate dinner, or simply seeking a night out, Piano Club is the place where memories are made.</p>
+        <div class="about-tags">
+          <span>Nigerian Cuisine</span>
+          <span>Italian</span>
+          <span>Mediterranean</span>
+          <span>Mexican</span>
+          <span>Live Entertainment</span>
+          <span>Sports Bar</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= HIGHLIGHTS ========= -->
+  <section id="highlights" class="section highlights-section">
+    <div class="container">
+      <p class="section-label center">Why Choose Us</p>
+      <h2 class="section-title center split-text">The Piano Club Experience</h2>
+    </div>
+    <div class="highlights-grid">
+      <div class="hl-card" data-index="0">
+        <div class="hl-icon">
+          <svg viewBox="0 0 40 40" fill="none"><path d="M20 4C11.16 4 4 11.16 4 20s7.16 16 16 16 16-7.16 16-16S28.84 4 20 4zm0 28c-6.63 0-12-5.37-12-12S13.37 8 20 8s12 5.37 12 12-5.37 12-12 12zm1-12.59V12h-2v8.59l5.71 5.7 1.41-1.41L21 19.41z" fill="currentColor"/></svg>
+        </div>
+        <h3>Live Entertainment</h3>
+        <p>Karaoke Wednesdays and Thursdays, Live Band Sundays, and Reggae on the last Friday of every month.</p>
+      </div>
+      <div class="hl-card" data-index="1">
+        <div class="hl-icon">
+          <svg viewBox="0 0 40 40" fill="none"><path d="M20 2C10.06 2 2 10.06 2 20s8.06 18 18 18 18-8.06 18-18S29.94 2 20 2zm0 32c-7.73 0-14-6.27-14-14S12.27 6 20 6s14 6.27 14 14-6.27 14-14 14zm-1-23h2v12h-2zm0 14h2v2h-2z" fill="currentColor"/></svg>
+        </div>
+        <h3>Elite Dining</h3>
+        <p>From jollof rice to wood-fired pizza, our kitchen delivers authentic flavours crafted by master chefs.</p>
+      </div>
+      <div class="hl-card" data-index="2">
+        <div class="hl-icon">
+          <svg viewBox="0 0 40 40" fill="none"><rect x="4" y="8" width="32" height="24" rx="2" stroke="currentColor" stroke-width="2"/><path d="M16 20l6-4v8l-6-4z" fill="currentColor"/></svg>
+        </div>
+        <h3>Sports Viewing</h3>
+        <p>Massive screens broadcasting Premier League, Champions League, and all major sporting events live.</p>
+      </div>
+      <div class="hl-card" data-index="3">
+        <div class="hl-icon">
+          <svg viewBox="0 0 40 40" fill="none"><path d="M32 10H8c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h24c1.1 0 2-.9 2-2V12c0-1.1-.9-2-2-2zm0 18H8V12h24v16zm-12-2a6 6 0 100-12 6 6 0 000 12zm0-10a4 4 0 110 8 4 4 0 010-8z" fill="currentColor"/></svg>
+        </div>
+        <h3>Private Events</h3>
+        <p>Spacious venue available for birthdays, anniversaries, corporate gatherings, and full catering services.</p>
+      </div>
+      <div class="hl-card" data-index="4">
+        <div class="hl-icon">
+          <svg viewBox="0 0 40 40" fill="none"><path d="M20 4C12.27 4 6 10.27 6 18c0 9.54 12.37 17.24 13.07 17.6.29.17.64.17.93 0C20.7 35.24 34 27.54 34 18c0-7.73-6.27-14-14-14zm0 20a6 6 0 110-12 6 6 0 010 12z" fill="currentColor"/></svg>
+        </div>
+        <h3>Grand Ambience</h3>
+        <p>Warm gold-lit interiors with both indoor and outdoor seating, setting the perfect mood for every occasion.</p>
+      </div>
+      <div class="hl-card" data-index="5">
+        <div class="hl-icon">
+          <svg viewBox="0 0 40 40" fill="none"><path d="M20 4l3.09 9.26H32l-7.27 5.48 2.73 8.26L20 21.52l-7.46 5.48 2.73-8.26L8 13.26h8.91L20 4z" fill="currentColor"/></svg>
+        </div>
+        <h3>Doorstep Delivery</h3>
+        <p>Enjoy Piano Club quality at home with our reliable dine-in, takeout, and doorstep delivery services.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= MENU HIGHLIGHTS ========= -->
+  <section id="menu" class="section menu-section">
+    <div class="container">
+      <p class="section-label center">Our Kitchen</p>
+      <h2 class="section-title center split-text">Signature Dishes</h2>
+      <p class="section-sub center">A curated selection from our elite menu — crafted with passion, served with pride.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card" data-cat="Nigerian">
+        <div class="menu-img-wrap">
+          <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweo2tmFd_8wgzglC3T7nP80F3e1tdEPfmxV9c8yUKdt1bqds-j36choGsPGGXPg3wSa6XbfcJVhav4NnwUse_k2Sqt-XG8ey2Z1mUreSHGG2t5vEqssICS0_nN0Etz8QhzlhB0Gt=w195-h254-p-k-no" alt="Fried Rice" class="menu-img"/>
+          <div class="menu-tag">Nigerian Classic</div>
+        </div>
+        <div class="menu-info">
+          <h3>Fried Rice</h3>
+          <p>Wok-tossed rice with seasonal vegetables, choice protein, and our signature house spice blend.</p>
+          <div class="menu-footer">
+            <span class="menu-price">from N3,500</span>
+            <a href="#booking" class="menu-order">Order Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card featured" data-cat="Italian">
+        <div class="menu-img-wrap">
+          <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwerXdIIOQlWUy0uwN3Krt4tdiyYCiSr7lH6JIKTZ6QavvKdcU6QlC6ypv7eG1nD5a9VOGb9gFjz8z6-HcCLNJXQ8sgMsM3RST1hrq9_6VH56qH9YKB2QBiSI56igE012_IWOiTE=w195-h254-p-k-no" alt="Specialty Pizza" class="menu-img"/>
+          <div class="menu-tag">Chef's Special</div>
+          <div class="menu-featured-badge">Featured</div>
+        </div>
+        <div class="menu-info">
+          <h3>Specialty Pizza</h3>
+          <p>Wood-fired crust loaded with premium mozzarella, smoked meats, and house-made tomato reduction.</p>
+          <div class="menu-footer">
+            <span class="menu-price">from N4,800</span>
+            <a href="#booking" class="menu-order">Order Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card" data-cat="Dessert">
+        <div class="menu-img-wrap">
+          <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwepazj3AS_BeVZNLloRc4cPylW9pKNuHSNbB7x3UHO0oAGWJbLHw8tdiFD_reNre_t6kZ9Bt7Rg7-kwLWg59EpKOLC2vTrKoi3VafBHB_PKLmSJyl7KwsjKGddEoI_jvNfpiPriy5g=w195-h254-p-k-no" alt="Strawberries" class="menu-img"/>
+          <div class="menu-tag">Dessert</div>
+        </div>
+        <div class="menu-info">
+          <h3>Stewed Strawberries</h3>
+          <p>Sun-ripened strawberries slow-cooked in a light vanilla and brown sugar syrup, served warm with cream.</p>
+          <div class="menu-footer">
+            <span class="menu-price">from N2,200</span>
+            <a href="#booking" class="menu-order">Order Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card" data-cat="Asian">
+        <div class="menu-img-wrap">
+          <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweq4te5Is95CiuQBxgqU2TDnglehdm_-Ufhba49HcEkxOxtQXvY2OUmkgZHO1Y8k-J80vad5XtUDEMWf5mb2s9hw8vXSnya5HcxoHxcPqkZpf97oyXD8pY_VisKfyLx59-PEM18h=w195-h254-p-k-no" alt="Noodles with Chicken" class="menu-img"/>
+          <div class="menu-tag">Fusion</div>
+        </div>
+        <div class="menu-info">
+          <h3>Noodles with Chicken</h3>
+          <p>Silky egg noodles tossed with tender chicken strips, fresh ginger, and our signature umami sauce.</p>
+          <div class="menu-footer">
+            <span class="menu-price">from N3,800</span>
+            <a href="#booking" class="menu-order">Order Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-cta-wrap">
+      <a href="#booking" class="btn-primary">View Full Menu</a>
+    </div>
+  </section>
+
+  <!-- ========= EVENTS ========= -->
+  <section id="events" class="section events-section">
+    <div class="events-bg-parallax"></div>
+    <div class="events-overlay"></div>
+    <div class="container events-inner">
+      <p class="section-label center light">Entertainment</p>
+      <h2 class="section-title center light split-text">Live Every Week</h2>
+      <div class="events-grid">
+        <div class="event-card">
+          <div class="event-day">WED &amp; THU</div>
+          <h3>Karaoke Night</h3>
+          <p>From 7:00 PM every Wednesday and Thursday. Grab the mic and own the stage.</p>
+          <div class="event-time">7:00 PM Onwards</div>
+        </div>
+        <div class="event-card highlight-card">
+          <div class="event-day">SUNDAY</div>
+          <h3>Live Band Night</h3>
+          <p>Sunday evenings filled with soulful music performed by top live bands in Port Harcourt.</p>
+          <div class="event-time">Evening Show</div>
+        </div>
+        <div class="event-card">
+          <div class="event-day">LAST FRIDAY</div>
+          <h3>Reggae Night</h3>
+          <p>Every last Friday of the month. Pure roots, culture, and good vibes all night long.</p>
+          <div class="event-time">Monthly Special</div>
+        </div>
+        <div class="event-card">
+          <div class="event-day">WEEKENDS</div>
+          <h3>Sports Screenings</h3>
+          <p>Premier League, Champions League, and more on our massive screens with full bar service.</p>
+          <div class="event-time">Match Days</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= GOOGLE REVIEWS ========= -->
+  <section id="reviews" class="section reviews-section">
+    <div class="container">
+      <p class="section-label center">Guest Reviews</p>
+      <h2 class="section-title center split-text">What Our Guests Say</h2>
+
+      <!-- Google Rating Summary -->
+      <div class="google-rating-box">
+        <div class="grb-left">
+          <div class="grb-logo">
+            <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" width="32" height="32">
+              <path d="M20 16.36V23.8h10.72c-.47 2.44-1.88 4.51-4 5.9l6.46 5.02C36.68 31.12 38.4 26 38.4 20c0-1.21-.11-2.38-.3-3.5L20 16.36z" fill="#4285F4"/>
+              <path d="M9.24 24.07A11.98 11.98 0 018 19.98c0-1.42.25-2.8.68-4.08l-6.6-5.12A20.02 20.02 0 000 19.98c0 3.18.74 6.19 2.08 8.87l7.16-4.78z" fill="#34A853"/>
+              <path d="M20 40c5.26 0 9.67-1.74 12.89-4.72l-6.46-5.01c-1.74 1.17-3.97 1.86-6.43 1.86-4.96 0-9.16-3.35-10.65-7.85l-7.16 4.78C5.1 35.98 12.03 40 20 40z" fill="#FBBC05"/>
+              <path d="M38.1 16.5H20v7.44h10.72c-.65 3.5-2.73 6.19-5.72 7.79l6.45 5.01C35.27 33.3 38.4 27.35 38.4 20c0-1.21-.11-2.38-.3-3.5z" fill="#EA4335"/>
+              <path d="M20 8c2.84 0 5.38 1 7.38 2.64l5.52-5.53A19.94 19.94 0 0020 0C12.04 0 5.1 4.03 2.08 10.2l7.16 4.79C10.74 10.39 14.98 8 20 8z" fill="#EA4335"/>
+            </svg>
+            <span>Google Reviews</span>
+          </div>
+          <div class="grb-score">4.8</div>
+          <div class="grb-stars">
+            <span class="g-star filled"></span>
+            <span class="g-star filled"></span>
+            <span class="g-star filled"></span>
+            <span class="g-star filled"></span>
+            <span class="g-star half"></span>
+          </div>
+          <div class="grb-count">Based on 320+ reviews</div>
+        </div>
+        <div class="grb-bars">
+          <div class="grb-bar-row"><span>5</span><div class="grb-bar"><div class="grb-fill" style="width:72%"></div></div><span>72%</span></div>
+          <div class="grb-bar-row"><span>4</span><div class="grb-bar"><div class="grb-fill" style="width:18%"></div></div><span>18%</span></div>
+          <div class="grb-bar-row"><span>3</span><div class="grb-bar"><div class="grb-fill" style="width:6%"></div></div><span>6%</span></div>
+          <div class="grb-bar-row"><span>2</span><div class="grb-bar"><div class="grb-fill" style="width:2%"></div></div><span>2%</span></div>
+          <div class="grb-bar-row"><span>1</span><div class="grb-bar"><div class="grb-fill" style="width:2%"></div></div><span>2%</span></div>
+        </div>
+      </div>
+
+      <!-- Review Cards -->
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="rc-header">
+            <div class="rc-avatar">TN</div>
+            <div>
+              <div class="rc-name">Tolu Nwachukwu</div>
+              <div class="rc-meta">2 weeks ago <span class="rc-google-icon"><svg viewBox="0 0 18 18" width="14"><path d="M9 7.36V10.2h4.83c-.21 1.1-.85 2.03-1.8 2.65l2.9 2.26C16.5 14 17.18 11.7 17.18 9c0-.54-.05-1.07-.14-1.58L9 7.36z" fill="#4285F4"/><path d="M4.16 10.82a4.72 4.72 0 010-3.64L1.26 4.93A8.97 8.97 0 000 9c0 1.43.34 2.78.94 3.99l3.22-2.17z" fill="#34A853"/><path d="M9 18c2.37 0 4.36-.79 5.81-2.13l-2.9-2.25c-.78.52-1.79.83-2.91.83-2.23 0-4.12-1.51-4.8-3.53l-3.22 2.17C2.3 16.19 5.42 18 9 18z" fill="#FBBC05"/><path d="M17.04 7.42H9v3.28h4.83c-.31 1.65-1.25 2.96-2.61 3.73l2.9 2.25C16.5 14.9 17.18 12 17.18 9c0-.54-.05-1.07-.14-1.58z" fill="#EA4335"/><path d="M9 3.6a4.9 4.9 0 013.32 1.19l2.48-2.49A8.98 8.98 0 009 0 9 9 0 001.26 4.93L4.2 7.18C4.87 5.11 6.78 3.6 9 3.6z" fill="#EA4335"/></svg></span></div>
+            </div>
+          </div>
+          <div class="rc-stars">
+            <span class="g-star filled"></span><span class="g-star filled"></span><span class="g-star filled"></span><span class="g-star filled"></span><span class="g-star filled"></span>
+          </div>
+          <p class="rc-text">The ambience is absolutely stunning. We came for Sunday Live Band and stayed until close. The food — especially the pizza — was outstanding. Piano Club has become our go-to spot in Port Harcourt.</p>
+        </div>
+        <div class="review-card">
+          <div class="rc-header">
+            <div class="rc-avatar" style="background:#c0392b">AO</div>
+            <div>
+              <div class="rc-name">Amaka Okafor</div>
+              <div class="rc-meta">1 month ago <span class="rc-google-icon"><svg viewBox="0 0 18 18" width="14"><path d="M9 7.36V10.2h4.83c-.21 1.1-.85 2.03-1.8 2.65l2.9 2.26C16.5 14 17.18 11.7 17.18 9c0-.54-.05-1.07-.14-1.58L9 7.36z" fill="#4285F4"/><path d="M4.16 10.82a4.72 4.72 0 010-3.64L1.26 4.93A8.97 8.97 0 000 9c0 1.43.34 2.78.94 3.99l3.22-2.17z" fill="#34A853"/><path d="M9 18c2.37 0 4.36-.79 5.81-2.13l-2.9-2.25c-.78.52-1.79.83-2.91.83-2.23 0-4.12-1.51-4.8-3.53l-3.22 2.17C2.3 16.19 5.42 18 9 18z" fill="#FBBC05"/><path d="M17.04 7.42H9v3.28h4.83c-.31 1.65-1.25 2.96-2.61 3.73l2.9 2.25C16.5 14.9 17.18 12 17.18 9c0-.54-.05-1.07-.14-1.58z" fill="#EA4335"/><path d="M9 3.6a4.9 4.9 0 013.32 1.19l2.48-2.49A8.98 8.98 0 009 0 9 9 0 001.26 4.93L4.2 7.18C4.87 5.11 6.78 3.6 9 3.6z" fill="#EA4335"/></svg></span></div>
+            </div>
+          </div>
+          <div class="rc-stars">
+            <span class="g-star filled"></span><span class="g-star filled"></span><span class="g-star filled"></span><span class="g-star filled"></span><span class="g-star filled"></span>
+          </div>
+          <p class="rc-text">Hosted my 30th birthday dinner here and the team went above and beyond. The catering was immaculate and the private setup was so beautiful. My guests are still talking about it. Will definitely return.</p>
+        </div>
+        <div class="review-card">
+          <div class="rc-header">
+            <div class="rc-avatar" style="background:#16a085">BK</div>
+            <div>
+              <div class="rc-name">Biodun Kalejaiye</div>
+              <div class="rc-meta">3 weeks ago <span class="rc-google-icon"><svg viewBox="0 0 18 18" width="14"><path d="M9 7.36V10.2h4.83c-.21 1.1-.85 2.03-1.8 2.65l2.9 2.26C16.5 14 17.18 11.7 17.18 9c0-.54-.05-1.07-.14-1.58L9 7.36z" fill="#4285F4"/><path d="M4.16 10.82a4.72 4.72 0 010-3.64L1.26 4.93A8.97 8.97 0 000 9c0 1.43.34 2.78.94 3.99l3.22-2.17z" fill="#34A853"/><path d="M9 18c2.37 0 4.36-.79 5.81-2.13l-2.9-2.25c-.78.52-1.79.83-2.91.83-2.23 0-4.12-1.51-4.8-3.53l-3.22 2.17C2.3 16.19 5.42 18 9 18z" fill="#FBBC05"/><path d="M17.04 7.42H9v3.28h4.83c-.31 1.65-1.25 2.96-2.61 3.73l2.9 2.25C16.5 14.9 17.18 12 17.18 9c0-.54-.05-1.07-.14-1.58z" fill="#EA4335"/><path d="M9 3.6a4.9 4.9 0 013.32 1.19l2.48-2.49A8.98 8.98 0 009 0 9 9 0 001.26 4.93L4.2 7.18C4.87 5.11 6.78 3.6 9 3.6z" fill="#EA4335"/></svg></span></div>
+            </div>
+          </div>
+          <div class="rc-stars">
+            <span class="g-star filled"></span><span class="g-star filled"></span><span class="g-star filled"></span><span class="g-star filled"></span><span class="g-star half"></span>
+          </div>
+          <p class="rc-text">Best sports viewing experience in PH, full stop. The screens are massive, service is prompt, and the fried rice is genuinely elite. Reggae Night is a different level of fun. Highly recommend.</p>
+        </div>
+        <div class="review-card">
+          <div class="rc-header">
+            <div class="rc-avatar" style="background:#8e44ad">CE</div>
+            <div>
+              <div class="rc-name">Chioma Ezekwem</div>
+              <div class="rc-meta">5 days ago <span class="rc-google-icon"><svg viewBox="0 0 18 18" width="14"><path d="M9 7.36V10.2h4.83c-.21 1.1-.85 2.03-1.8 2.65l2.9 2.26C16.5 14 17.18 11.7 17.18 9c0-.54-.05-1.07-.14-1.58L9 7.36z" fill="#4285F4"/><path d="M4.16 10.82a4.72 4.72 0 010-3.64L1.26 4.93A8.97 8.97 0 000 9c0 1.43.34 2.78.94 3.99l3.22-2.17z" fill="#34A853"/><path d="M9 18c2.37 0 4.36-.79 5.81-2.13l-2.9-2.25c-.78.52-1.79.83-2.91.83-2.23 0-4.12-1.51-4.8-3.53l-3.22 2.17C2.3 16.19 5.42 18 9 18z" fill="#FBBC05"/><path d="M17.04 7.42H9v3.28h4.83c-.31 1.65-1.25 2.96-2.61 3.73l2.9 2.25C16.5 14.9 17.18 12 17.18 9c0-.54-.05-1.07-.14-1.58z" fill="#EA4335"/><path d="M9 3.6a4.9 4.9 0 013.32 1.19l2.48-2.49A8.98 8.98 0 009 0 9 9 0 001.26 4.93L4.2 7.18C4.87 5.11 6.78 3.6 9 3.6z" fill="#EA4335"/></svg></span></div>
+            </div>
+          </div>
+          <div class="rc-stars">
+            <span class="g-star filled"></span><span class="g-star filled"></span><span class="g-star filled"></span><span class="g-star filled"></span><span class="g-star filled"></span>
+          </div>
+          <p class="rc-text">The karaoke night on Thursday was incredible. Staff were so warm and welcoming. The noodles with chicken blew my mind. This restaurant is a true gem. Cannot wait to come back with more friends.</p>
+        </div>
+        <div class="review-card">
+          <div class="rc-header">
+            <div class="rc-avatar" style="background:#d35400">EI</div>
+            <div>
+              <div class="rc-name">Emeka Ibeh</div>
+              <div class="rc-meta">2 months ago <span class="rc-google-icon"><svg viewBox="0 0 18 18" width="14"><path d="M9 7.36V10.2h4.83c-.21 1.1-.85 2.03-1.8 2.65l2.9 2.26C16.5 14 17.18 11.7 17.18 9c0-.54-.05-1.07-.14-1.58L9 7.36z" fill="#4285F4"/><path d="M4.16 10.82a4.72 4.72 0 010-3.64L1.26 4.93A8.97 8.97 0 000 9c0 1.43.34 2.78.94 3.99l3.22-2.17z" fill="#34A853"/><path d="M9 18c2.37 0 4.36-.79 5.81-2.13l-2.9-2.25c-.78.52-1.79.83-2.91.83-2.23 0-4.12-1.51-4.8-3.53l-3.22 2.17C2.3 16.19 5.42 18 9 18z" fill="#FBBC05"/><path d="M17.04 7.42H9v3.28h4.83c-.31 1.65-1.25 2.96-2.61 3.73l2.9 2.25C16.5 14.9 17.18 12 17.18 9c0-.54-.05-1.07-.14-1.58z" fill="#EA4335"/><path d="M9 3.6a4.9 4.9 0 013.32 1.19l2.48-2.49A8.98 8.98 0 009 0 9 9 0 001.26 4.93L4.2 7.18C4.87 5.11 6.78 3.6 9 3.6z" fill="#EA4335"/></svg></span></div>
+            </div>
+          </div>
+          <div class="rc-stars">
+            <span class="g-star filled"></span><span class="g-star filled"></span><span class="g-star filled"></span><span class="g-star filled"></span><span class="g-star filled"></span>
+          </div>
+          <p class="rc-text">Premium experience from start to finish. We had a corporate dinner here and the private room was immaculate. The Mediterranean menu selections were well-executed. Service was attentive without being intrusive.</p>
+        </div>
+        <div class="review-card">
+          <div class="rc-header">
+            <div class="rc-avatar" style="background:#2c7873">FO</div>
+            <div>
+              <div class="rc-name">Funke Olawale</div>
+              <div class="rc-meta">1 week ago <span class="rc-google-icon"><svg viewBox="0 0 18 18" width="14"><path d="M9 7.36V10.2h4.83c-.21 1.1-.85 2.03-1.8 2.65l2.9 2.26C16.5 14 17.18 11.7 17.18 9c0-.54-.05-1.07-.14-1.58L9 7.36z" fill="#4285F4"/><path d="M4.16 10.82a4.72 4.72 0 010-3.64L1.26 4.93A8.97 8.97 0 000 9c0 1.43.34 2.78.94 3.99l3.22-2.17z" fill="#34A853"/><path d="M9 18c2.37 0 4.36-.79 5.81-2.13l-2.9-2.25c-.78.52-1.79.83-2.91.83-2.23 0-4.12-1.51-4.8-3.53l-3.22 2.17C2.3 16.19 5.42 18 9 18z" fill="#FBBC05"/><path d="M17.04 7.42H9v3.28h4.83c-.31 1.65-1.25 2.96-2.61 3.73l2.9 2.25C16.5 14.9 17.18 12 17.18 9c0-.54-.05-1.07-.14-1.58z" fill="#EA4335"/><path d="M9 3.6a4.9 4.9 0 013.32 1.19l2.48-2.49A8.98 8.98 0 009 0 9 9 0 001.26 4.93L4.2 7.18C4.87 5.11 6.78 3.6 9 3.6z" fill="#EA4335"/></svg></span></div>
+            </div>
+          </div>
+          <div class="rc-stars">
+            <span class="g-star filled"></span><span class="g-star filled"></span><span class="g-star filled"></span><span class="g-star filled"></span><span class="g-star filled"></span>
+          </div>
+          <p class="rc-text">The stewed strawberries dessert alone is worth the trip. Came for a girls' night and had the absolute best time. The atmosphere is warm, the music is great, and the staff are genuinely kind. Five stars!</p>
+        </div>
+      </div>
+
+      <div class="reviews-cta">
+        <a href="https://www.google.com/maps" target="_blank" class="btn-outline-dark">Write a Review on Google</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= BOOKING ========= -->
+  <section id="booking" class="section booking-section">
+    <div class="booking-bg"></div>
+    <div class="container booking-inner">
+      <div class="booking-text">
+        <p class="section-label light">Reservations</p>
+        <h2 class="section-title light split-text">Reserve Your Table</h2>
+        <p class="booking-desc">Whether it is a date night, a birthday celebration, or a business dinner, Piano Club is ready to host you. WhatsApp is preferred for instant confirmation.</p>
+        <div class="booking-contacts">
+          <a href="tel:+2349160006419" class="bc-item">
+            <svg viewBox="0 0 24 24" fill="none" width="20"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.47 11.47 0 003.59.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z" stroke="currentColor" stroke-width="1.5"/></svg>
+            +234 916 000 6419
+          </a>
+          <a href="https://wa.me/2348098838888" class="bc-item">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.117 1.528 5.843L0 24l6.336-1.504A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.021-1.379l-.358-.213-3.76.892.936-3.663-.235-.376A9.818 9.818 0 012.182 12C2.182 6.58 6.58 2.182 12 2.182S21.818 6.58 21.818 12 17.42 21.818 12 21.818z"/></svg>
+            WhatsApp: 0809 883 8888
+          </a>
+          <a href="mailto:internationalpianoclub@gmail.com" class="bc-item">
+            <svg viewBox="0 0 24 24" fill="none" width="20"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="1.5"/><polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="1.5"/></svg>
+            internationalpianoclub@gmail.com
+          </a>
+        </div>
+      </div>
+      <div class="booking-form-wrap">
+        <form class="booking-form" id="bookingForm">
+          <h3>Book a Table</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" placeholder="Your full name" required/>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" placeholder="+234 xxx xxx xxxx" required/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Date</label>
+              <input type="date" required/>
+            </div>
+            <div class="form-group">
+              <label>Time</label>
+              <select required>
+                <option value="">Select time</option>
+                <option>12:00 PM</option>
+                <option>1:00 PM</option>
+                <option>2:00 PM</option>
+                <option>3:00 PM</option>
+                <option>6:00 PM</option>
+                <option>7:00 PM</option>
+                <option>8:00 PM</option>
+                <option>9:00 PM</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Number of Guests</label>
+              <select required>
+                <option value="">Select guests</option>
+                <option>1-2 Guests</option>
+                <option>3-4 Guests</option>
+                <option>5-6 Guests</option>
+                <option>7-10 Guests</option>
+                <option>10+ Guests</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Occasion</label>
+              <select>
+                <option value="">Select occasion</option>
+                <option>Regular Dining</option>
+                <option>Birthday</option>
+                <option>Anniversary</option>
+                <option>Corporate Dinner</option>
+                <option>Date Night</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label>Special Requests</label>
+            <textarea rows="3" placeholder="Allergies, dietary needs, special arrangements..."></textarea>
+          </div>
+          <button type="submit" class="btn-booking-submit">Confirm Reservation</button>
+          <div class="form-success" id="formSuccess">
+            Your reservation request has been sent. We will confirm via WhatsApp shortly.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= MAP ========= -->
+  <section id="map-section" class="map-section">
+    <div class="map-header container">
+      <p class="section-label">Find Us</p>
+      <h2 class="section-title split-text">139 Aba Road, Port Harcourt</h2>
+      <p>Before NDDC, Rivers State, Nigeria</p>
+    </div>
+    <div class="map-wrap">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3975.6!2d7.016!3d4.814!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2s139+Aba+Road%2C+Port+Harcourt%2C+Rivers+State!5e0!3m2!1sen!2sng!4v1"
+        width="100%" height="480" style="border:0;" allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade" title="Piano Club Location Map">
+      </iframe>
+      <div class="map-card">
+        <strong>Piano Club Restaurant</strong>
+        <p>139 Aba Road, Before NDDC</p>
+        <p>Port Harcourt, Rivers State</p>
+        <a href="https://maps.google.com/?q=139+Aba+Road+Port+Harcourt" target="_blank" class="map-directions">Get Directions</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= FOOTER ========= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="footer-logo">PIANO CLUB</span>
+        <span class="footer-logo-sub">SOCIAL HOUSE</span>
+        <p>Port Harcourt's premier destination for dining, live entertainment, and unforgettable evenings.</p>
+        <div class="footer-social">
+          <a href="https://instagram.com/pianoresto" target="_blank" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" width="20"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="currentColor" stroke-width="1.5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" stroke="currentColor" stroke-width="1.5"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </a>
+          <a href="https://facebook.com" target="_blank" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="none" width="20"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" stroke="currentColor" stroke-width="1.5"/></svg>
+          </a>
+          <a href="https://tiktok.com/@pianoresto" target="_blank" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="20"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.83a8.16 8.16 0 004.77 1.52V6.91a4.85 4.85 0 01-1-.22z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#highlights">Highlights</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#booking">Reservations</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Opening Hours</h4>
+        <ul class="hours-list">
+          <li><span>Mon - Thu</span><span>11 AM - 11 PM</span></li>
+          <li><span>Friday</span><span>11 AM - 1 AM</span></li>
+          <li><span>Saturday</span><span>10 AM - 1 AM</span></li>
+          <li><span>Sunday</span><span>10 AM - 11 PM</span></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+2349160006419">+234 916 000 6419</a></li>
+          <li><a href="tel:+2348098838888">+234 809 883 8888</a></li>
+          <li><a href="mailto:internationalpianoclub@gmail.com">internationalpianoclub@gmail.com</a></li>
+          <li>139 Aba Road, Before NDDC, Port Harcourt</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>2025 Piano Club Restaurant. All rights reserved. 139 Aba Road, Port Harcourt, Rivers State.</p>
+    </div>
+  </footer>
+
+  <!-- ========= BACK TO TOP ========= -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" width="20"><polyline points="18 15 12 9 6 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+
+  <!-- ========= WHATSAPP FLOAT ========= -->
+  <a href="https://wa.me/2348098838888?text=Hello%20Piano%20Club%2C%20I%20would%20like%20to%20make%20a%20reservation." target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="white" width="28">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.117 1.528 5.843L0 24l6.336-1.504A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.021-1.379l-.358-.213-3.76.892.936-3.663-.235-.376A9.818 9.818 0 012.182 12C2.182 6.58 6.58 2.182 12 2.182S21.818 6.58 21.818 12 17.42 21.818 12 21.818z"/>
+    </svg>
+    <span class="wa-tooltip">Chat on WhatsApp</span>
+  </a>
+
+  <script src="main.js"></script>
+</body>
+</html>
